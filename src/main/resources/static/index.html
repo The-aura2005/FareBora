@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FareCheck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FareCheck</p>
+        <h1>Know the fare before you pay.</h1>
+        <p class="subhead">Check a fair fare range, compare what you paid, and file an overcharge report in one flow.</p>
+      </div>
+      <div class="status-pill">Live community reports</div>
+    </section>
+
+    <section id="screen-calculator" class="screen active">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Screen 1 - Fare Calculator</h2>
+          <p>Pick your route, vehicle type, and time. Then compare what you paid.</p>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Route
+            <select id="route"></select>
+          </label>
+          <label>
+            Vehicle
+            <div class="segmented" id="modeToggle"></div>
+          </label>
+          <label>
+            Time
+            <div class="segmented" id="timeToggle"></div>
+          </label>
+          <label>
+            What did you pay?
+            <input id="paid" type="number" min="0" placeholder="e.g. 150" />
+          </label>
+        </div>
+
+        <div class="result-card" id="fareResult">
+          <div>
+            <p class="result-label">Fair fare range</p>
+            <strong id="fareRange">KES 0 - 0</strong>
+          </div>
+          <div class="result-meta">
+            <span id="fareSummary">Pick a route to calculate.</span>
+            <span id="fareVerdict">-</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="reportButton" class="primary">Report this overcharge</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-report" class="screen">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Screen 2 - Report Overcharge</h2>
+          <p>Submit a case and help build the live community feed.</p>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Route
+            <select id="reportRoute"></select>
+          </label>
+          <label>
+            Vehicle
+            <div class="segmented" id="reportModeToggle"></div>
+          </label>
+          <label>
+            Time
+            <div class="segmented" id="reportTimeToggle"></div>
+          </label>
+          <label>
+            Amount charged
+            <input id="amountCharged" type="number" min="0" placeholder="e.g. 200" />
+          </label>
+          <label>
+            Vehicle reg (optional)
+            <input id="vehicleReg" type="text" placeholder="KDG 123A" />
+          </label>
+          <label>
+            What happened?
+            <select id="whatHappened">
+              <option value="Asked for a higher fare">Asked for a higher fare</option>
+              <option value="Demanded cash only">Demanded cash only</option>
+              <option value="Extra passengers charged">Extra passengers charged</option>
+              <option value="Threatened if I refused">Threatened if I refused</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="submitReport" class="primary">Submit report</button>
+          <button id="backToCalculator" class="secondary">Back to calculator</button>
+        </div>
+
+        <div class="thank-you hidden" id="thankYou"></div>
+      </div>
+
+      <div class="panel feed-panel">
+        <div class="panel-head">
+          <h3>Live feed</h3>
+          <p>Last 10 reports from the community.</p>
+        </div>
+        <div id="feedList" class="feed-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
